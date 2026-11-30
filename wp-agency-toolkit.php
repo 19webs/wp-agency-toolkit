@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Agency Toolkit
  * Description: Un plugin modular, ligero y de alto rendimiento que unifica utilidades esenciales de administración, seguridad, WooCommerce, rendimiento y optimización de medios.
- * Version:     4.3.158
+ * Version:     4.3.160
  * Author:      19webs
  * License:     GPLv2 or later
  * Text Domain: wp-agency-toolkit
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Constantes del plugin
-define( 'WPAT_VERSION', '4.3.158' );
+define( 'WPAT_VERSION', '4.3.160' );
 define( 'WPAT_FILE', __FILE__ );
 define( 'WPAT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPAT_DIR', WPAT_PATH );
@@ -756,10 +756,21 @@ class WPAT_Main {
 				'live_search_max_results'         => '5',
 				'live_search_show_thumb'          => '1',
 				'live_search_show_price'          => '1',
+				'live_search_show_sale_badge'     => '1',
 				'live_search_show_stock'          => '1',
-				'live_search_show_meta'           => 'sku',
+				'live_search_show_categories'     => '1',
+				'live_search_show_sku'            => '1',
+				'live_search_show_rating'         => '0',
+				'live_search_show_excerpt'        => '0',
+				'live_search_show_add_to_cart'    => '0',
+				'live_search_show_meta'           => 'both',
 				'live_search_auto_replace'        => '0',
 				'live_search_placeholder'         => 'Buscar productos por nombre, SKU o categoría...',
+				'live_search_open_new_tab'        => '0',
+				'live_search_show_view_all'       => '1',
+				'live_search_show_clear_btn'      => '1',
+				'live_search_search_in_desc'      => '0',
+				'live_search_search_in_tags'      => '1',
 
 				// Opciones de Promociones Dinámicas y Descuentos
 				'woo_promotions_rules'            => array(),

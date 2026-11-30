@@ -5,7 +5,7 @@
 .wpat-live-search-wrapper {
 	position: relative;
 	width: 100%;
-	max-width: 500px;
+	max-width: 550px;
 	box-sizing: border-box;
 }
 
@@ -23,7 +23,7 @@
 
 .wpat-live-search-field {
 	width: 100%;
-	padding: 10px 40px 10px 14px;
+	padding: 10px 68px 10px 14px;
 	font-size: 14px;
 	border: 1px solid #cbd5e1;
 	border-radius: 6px;
@@ -37,6 +37,30 @@
 .wpat-live-search-field:focus {
 	border-color: #2563eb;
 	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.wpat-live-search-clear {
+	position: absolute;
+	right: 34px;
+	background: transparent;
+	border: none;
+	color: #94a3b8;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	transition: color 0.15s, background-color 0.15s;
+	width: 24px;
+	height: 24px;
+}
+
+.wpat-live-search-clear:hover {
+	color: #1e293b;
+	background-color: #f1f5f9;
 }
 
 .wpat-live-search-submit {
@@ -60,9 +84,9 @@
 
 .wpat-live-search-spinner {
 	position: absolute;
-	right: 36px;
-	width: 16px;
-	height: 16px;
+	right: 60px;
+	width: 15px;
+	height: 15px;
 	border: 2px solid #cbd5e1;
 	border-top-color: #2563eb;
 	border-radius: 50%;
@@ -76,15 +100,15 @@
 /* Desplegable de Resultados */
 .wpat-live-search-dropdown {
 	position: absolute;
-	top: calc(100% + 4px);
+	top: calc(100% + 5px);
 	left: 0;
 	right: 0;
 	background: #ffffff;
 	border: 1px solid #e2e8f0;
 	border-radius: 8px;
-	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
 	z-index: 99999;
-	max-height: 420px;
+	max-height: 440px;
 	overflow-y: auto;
 	padding: 6px 0;
 }
@@ -109,12 +133,20 @@
 	background-color: #f8fafc;
 }
 
+.wpat-live-search-thumb-wrap {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
 .wpat-live-search-thumb {
-	width: 44px;
-	height: 44px;
+	width: 48px;
+	height: 48px;
 	object-fit: cover;
 	border-radius: 6px;
 	border: 1px solid #e2e8f0;
+	background: #f8fafc;
 	flex-shrink: 0;
 }
 
@@ -140,6 +172,44 @@
 	display: block !important;
 }
 
+.wpat-live-search-rating {
+	display: flex !important;
+	align-items: center !important;
+	gap: 2px !important;
+	font-size: 11px !important;
+	color: #f59e0b !important;
+	margin-bottom: 2px !important;
+}
+
+.wpat-star.full {
+	color: #f59e0b;
+}
+
+.wpat-star.half {
+	color: #f59e0b;
+}
+
+.wpat-star.empty {
+	color: #cbd5e1;
+}
+
+.wpat-rating-count {
+	font-size: 10px;
+	color: #64748b;
+	margin-left: 2px;
+}
+
+.wpat-live-search-excerpt {
+	font-size: 11px;
+	line-height: 1.3;
+	color: #64748b;
+	margin: 2px 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
 .wpat-live-search-meta {
 	font-size: 11px !important;
 	color: #64748b !important;
@@ -147,30 +217,45 @@
 	display: block !important;
 }
 
-.wpat-live-search-price-stock {
+.wpat-live-search-actions-col {
 	display: flex !important;
 	flex-direction: column !important;
 	align-items: flex-end !important;
-	gap: 2px !important;
+	gap: 4px !important;
 	flex-shrink: 0 !important;
+	margin-left: 8px !important;
 }
 
-.wpat-live-search-price {
+.wpat-live-search-price,
+.wpat-live-search-price .woocommerce-Price-amount,
+.wpat-live-search-price ins,
+.wpat-live-search-price ins .woocommerce-Price-amount {
 	font-size: 13px !important;
 	font-weight: 700 !important;
-	color: #2563eb !important;
+	color: #0f172a !important;
 	line-height: 1.2 !important;
+	white-space: nowrap !important;
+	text-decoration: none !important;
 }
 
-.wpat-live-search-price del {
-	font-size: 11px;
-	color: #94a3b8;
-	font-weight: 400;
-	margin-right: 4px;
+.wpat-live-search-price del,
+.wpat-live-search-price del .woocommerce-Price-amount {
+	font-size: 11px !important;
+	color: #94a3b8 !important;
+	font-weight: 400 !important;
+	margin-right: 4px !important;
+	text-decoration: line-through !important;
 }
 
-.wpat-live-search-price ins {
-	text-decoration: none;
+.wpat-sale-badge {
+	font-size: 10px;
+	font-weight: 700;
+	background: #ef4444;
+	color: #ffffff;
+	padding: 2px 6px;
+	border-radius: 4px;
+	line-height: 1.1;
+	display: inline-block;
 }
 
 .wpat-stock-badge {
@@ -179,6 +264,7 @@
 	border-radius: 4px;
 	font-weight: 600;
 	display: inline-block;
+	white-space: nowrap;
 }
 
 .wpat-stock-badge.in-stock {
@@ -189,6 +275,39 @@
 .wpat-stock-badge.out-of-stock {
 	background: #fee2e2;
 	color: #991b1b;
+}
+
+.wpat-live-search-btn-cart {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 6px;
+	background: #f1f5f9;
+	color: #1e293b;
+	border: 1px solid #cbd5e1;
+	cursor: pointer;
+	transition: all 0.2s;
+	margin-top: 2px;
+}
+
+.wpat-live-search-btn-cart:hover {
+	background: #2563eb;
+	color: #ffffff;
+	border-color: #2563eb;
+}
+
+.wpat-live-search-btn-cart.loading {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.wpat-live-search-btn-cart.added {
+	background: #10b981 !important;
+	color: #ffffff !important;
+	border-color: #10b981 !important;
 }
 
 .wpat-live-search-no-results,

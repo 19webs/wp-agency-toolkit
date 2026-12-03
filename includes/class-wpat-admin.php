@@ -1462,6 +1462,7 @@ class WPAT_Admin {
 			$new_settings['woo-live-search']              = isset( $input_settings['woo-live-search'] ) && '1' === $input_settings['woo-live-search'] ? '1' : '0';
 			$new_settings['live_search_enabled']          = $new_settings['woo-live-search'];
 			$new_settings['live_search_max_results']      = isset( $input_settings['live_search_max_results'] ) ? min( 8, max( 1, absint( $input_settings['live_search_max_results'] ) ) ) : 5;
+			$new_settings['live_search_min_chars']        = isset( $input_settings['live_search_min_chars'] ) ? min( 4, max( 1, absint( $input_settings['live_search_min_chars'] ) ) ) : 2;
 			$new_settings['live_search_show_thumb']       = isset( $input_settings['live_search_show_thumb'] ) && '1' === $input_settings['live_search_show_thumb'] ? '1' : '0';
 			$new_settings['live_search_show_price']       = isset( $input_settings['live_search_show_price'] ) && '1' === $input_settings['live_search_show_price'] ? '1' : '0';
 			$new_settings['live_search_show_sale_badge']  = isset( $input_settings['live_search_show_sale_badge'] ) && '1' === $input_settings['live_search_show_sale_badge'] ? '1' : '0';
@@ -1477,8 +1478,17 @@ class WPAT_Admin {
 			$new_settings['live_search_open_new_tab']     = isset( $input_settings['live_search_open_new_tab'] ) && '1' === $input_settings['live_search_open_new_tab'] ? '1' : '0';
 			$new_settings['live_search_show_view_all']    = isset( $input_settings['live_search_show_view_all'] ) && '1' === $input_settings['live_search_show_view_all'] ? '1' : '0';
 			$new_settings['live_search_show_clear_btn']   = isset( $input_settings['live_search_show_clear_btn'] ) && '1' === $input_settings['live_search_show_clear_btn'] ? '1' : '0';
-			$new_settings['live_search_search_in_desc']   = isset( $input_settings['live_search_search_in_desc'] ) && '1' === $input_settings['live_search_search_in_desc'] ? '1' : '0';
+			$new_settings['live_search_in_title']         = isset( $input_settings['live_search_in_title'] ) && '1' === $input_settings['live_search_in_title'] ? '1' : '0';
+			$new_settings['live_search_in_sku']           = isset( $input_settings['live_search_in_sku'] ) && '1' === $input_settings['live_search_in_sku'] ? '1' : '0';
+			$new_settings['live_search_in_gtin']          = isset( $input_settings['live_search_in_gtin'] ) && '1' === $input_settings['live_search_in_gtin'] ? '1' : '0';
+			$new_settings['live_search_in_id']            = isset( $input_settings['live_search_in_id'] ) && '1' === $input_settings['live_search_in_id'] ? '1' : '0';
+			$new_settings['live_search_in_categories']    = isset( $input_settings['live_search_in_categories'] ) && '1' === $input_settings['live_search_in_categories'] ? '1' : '0';
 			$new_settings['live_search_search_in_tags']   = isset( $input_settings['live_search_search_in_tags'] ) && '1' === $input_settings['live_search_search_in_tags'] ? '1' : '0';
+			$new_settings['live_search_in_attributes']    = isset( $input_settings['live_search_in_attributes'] ) && '1' === $input_settings['live_search_in_attributes'] ? '1' : '0';
+			$new_settings['live_search_in_short_desc']    = isset( $input_settings['live_search_in_short_desc'] ) && '1' === $input_settings['live_search_in_short_desc'] ? '1' : '0';
+			$new_settings['live_search_search_in_desc']   = isset( $input_settings['live_search_search_in_desc'] ) && '1' === $input_settings['live_search_search_in_desc'] ? '1' : '0';
+			$new_settings['live_search_custom_meta_keys'] = isset( $input_settings['live_search_custom_meta_keys'] ) ? sanitize_text_field( $input_settings['live_search_custom_meta_keys'] ) : '';
+			$new_settings['live_search_filter_main_query']= isset( $input_settings['live_search_filter_main_query'] ) && '1' === $input_settings['live_search_filter_main_query'] ? '1' : '0';
 		}
 
 		// 20. Sanitizar Badges y Etiquetas de Oferta High-Impact (WooCommerce)
@@ -8003,12 +8013,19 @@ class WPAT_Admin {
 								</div>
 								<div class="wpat-module-body" style="display: block;">
 									
-									<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+									<div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 20px; margin-top: 15px;">
 										<div class="wpat-field-group">
-											<label style="font-weight: 600; display: block; margin-bottom: 5px;">Máximo de Resultados Desplegables (Límite 1 a 8):</label>
+											<label style="font-weight: 600; display: block; margin-bottom: 5px;">Máximo de Resultados (1 a 8):</label>
 											<?php $max_r = isset( $settings['live_search_max_results'] ) ? intval( $settings['live_search_max_results'] ) : 5; ?>
-											<input type="number" min="1" max="8" name="wpat_settings[live_search_max_results]" value="<?php echo $max_r; ?>" style="width: 100px; height: 32px; text-align: center;" />
-											<p class="description">Fijado entre 1 y 8 para garantizar la máxima velocidad de respuesta.</p>
+											<input type="number" min="1" max="8" name="wpat_settings[live_search_max_results]" value="<?php echo $max_r; ?>" style="width: 90px; height: 32px; text-align: center;" />
+											<p class="description">Fijado entre 1 y 8 para máxima velocidad.</p>
+										</div>
+
+										<div class="wpat-field-group">
+											<label style="font-weight: 600; display: block; margin-bottom: 5px;">Caracteres Mínimos (1 a 4):</label>
+											<?php $min_c = isset( $settings['live_search_min_chars'] ) ? intval( $settings['live_search_min_chars'] ) : 2; ?>
+											<input type="number" min="1" max="4" name="wpat_settings[live_search_min_chars]" value="<?php echo $min_c; ?>" style="width: 90px; height: 32px; text-align: center;" />
+											<p class="description">Usa 1 o 2 si tus SKU o referencias son cortos.</p>
 										</div>
 
 										<div class="wpat-field-group">
@@ -8061,27 +8078,62 @@ class WPAT_Admin {
 										</div>
 									</div>
 
-									<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px;">
-										<div class="wpat-field-group" style="background: #ffffff; border: 1px solid var(--wpat-border); padding: 14px; border-radius: 8px;">
-											<h4 style="margin: 0 0 10px 0; font-size: 13px; font-weight: 700; color: #1e293b;">🔍 Alcance de Búsqueda:</h4>
-											<div style="display: flex; flex-direction: column; gap: 8px;">
-												<label style="font-size: 12px; color: #64748b;">
-													<input type="checkbox" checked disabled> Título del producto y SKU (siempre activo)
+									<div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 18px;">
+										<div class="wpat-field-group" style="background: #ffffff; border: 1px solid var(--wpat-border); padding: 16px; border-radius: 8px;">
+											<h4 style="margin: 0 0 6px 0; font-size: 13px; font-weight: 700; color: #1e293b;">🔍 Campos de Búsqueda Configurables (¿Dónde buscar?):</h4>
+											<p class="description" style="margin: 0 0 12px 0;">Elige exactamente en qué campos de WooCommerce buscará el módulo.</p>
+											<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px;">
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_title]" value="1" <?php checked( isset( $settings['live_search_in_title'] ) ? $settings['live_search_in_title'] : '1', '1' ); ?>>
+													<span>Título / Nombre del producto</span>
 												</label>
-												<label style="font-size: 13px; font-weight: 500; cursor: pointer;">
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_sku]" value="1" <?php checked( isset( $settings['live_search_in_sku'] ) ? $settings['live_search_in_sku'] : '1', '1' ); ?>>
+													<span>SKU / Referencia (+ variaciones)</span>
+												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_gtin]" value="1" <?php checked( isset( $settings['live_search_in_gtin'] ) ? $settings['live_search_in_gtin'] : '1', '1' ); ?>>
+													<span>GTIN / EAN / UPC / ISBN</span>
+												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_categories]" value="1" <?php checked( isset( $settings['live_search_in_categories'] ) ? $settings['live_search_in_categories'] : '1', '1' ); ?>>
+													<span>Categorías de producto</span>
+												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
 													<input type="checkbox" name="wpat_settings[live_search_search_in_tags]" value="1" <?php checked( isset( $settings['live_search_search_in_tags'] ) ? $settings['live_search_search_in_tags'] : '1', '1' ); ?>>
-													Buscar también en Etiquetas de producto (Tags)
+													<span>Etiquetas (Tags)</span>
 												</label>
-												<label style="font-size: 13px; font-weight: 500; cursor: pointer;">
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_attributes]" value="1" <?php checked( isset( $settings['live_search_in_attributes'] ) ? $settings['live_search_in_attributes'] : '0', '1' ); ?>>
+													<span>Atributos y Marcas (Color, Talla...)</span>
+												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_short_desc]" value="1" <?php checked( isset( $settings['live_search_in_short_desc'] ) ? $settings['live_search_in_short_desc'] : '0', '1' ); ?>>
+													<span>Descripción corta (Extracto)</span>
+												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
 													<input type="checkbox" name="wpat_settings[live_search_search_in_desc]" value="1" <?php checked( isset( $settings['live_search_search_in_desc'] ) ? $settings['live_search_search_in_desc'] : '0', '1' ); ?>>
-													Buscar también en la Descripción del producto
+													<span>Descripción completa</span>
 												</label>
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+													<input type="checkbox" name="wpat_settings[live_search_in_id]" value="1" <?php checked( isset( $settings['live_search_in_id'] ) ? $settings['live_search_in_id'] : '1', '1' ); ?>>
+													<span>ID numérico del producto</span>
+												</label>
+											</div>
+											<div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+												<label style="font-weight: 600; display: block; margin-bottom: 4px; font-size: 12px;">Campos personalizados (Meta Keys opcionales, separados por coma):</label>
+												<?php $custom_meta = isset( $settings['live_search_custom_meta_keys'] ) ? esc_attr( $settings['live_search_custom_meta_keys'] ) : ''; ?>
+												<input type="text" name="wpat_settings[live_search_custom_meta_keys]" value="<?php echo $custom_meta; ?>" placeholder="Ej: referencia_fabricante, _codigo_interno, marca" class="regular-text" style="width: 100%; height: 30px; font-size: 12px;" />
 											</div>
 										</div>
 
-										<div class="wpat-field-group" style="background: #ffffff; border: 1px solid var(--wpat-border); padding: 14px; border-radius: 8px;">
+										<div class="wpat-field-group" style="background: #ffffff; border: 1px solid var(--wpat-border); padding: 16px; border-radius: 8px;">
 											<h4 style="margin: 0 0 10px 0; font-size: 13px; font-weight: 700; color: #1e293b;">⚡ Usabilidad y Experiencia (UX):</h4>
-											<div style="display: flex; flex-direction: column; gap: 8px;">
+											<div style="display: flex; flex-direction: column; gap: 9px;">
+												<label style="font-size: 13px; font-weight: 500; cursor: pointer;">
+													<input type="checkbox" name="wpat_settings[live_search_filter_main_query]" value="1" <?php checked( isset( $settings['live_search_filter_main_query'] ) ? $settings['live_search_filter_main_query'] : '1', '1' ); ?>>
+													Aplicar los mismos campos al pulsar Enter / página de resultados
+												</label>
 												<label style="font-size: 13px; font-weight: 500; cursor: pointer;">
 													<input type="checkbox" name="wpat_settings[live_search_show_clear_btn]" value="1" <?php checked( isset( $settings['live_search_show_clear_btn'] ) ? $settings['live_search_show_clear_btn'] : '1', '1' ); ?>>
 													Mostrar botón '✕' para borrar búsqueda al instante

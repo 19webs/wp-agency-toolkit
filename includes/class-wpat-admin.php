@@ -10507,58 +10507,6 @@ class WPAT_Admin {
 
 						<hr style="border:none; border-top: 1px solid #e2e8f0; margin: 25px 0;" />
 
-						<!-- Generador y Reparador de Textos ALT -->
-						<div class="wpat-alt-generator-section" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 25px;">
-							<h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px;">
-								<span class="dashicons dashicons-text-page" style="color: #2563eb;"></span>
-								Generador y Reparador de Textos ALT (Accesibilidad y SEO)
-							</h4>
-							<p class="description" style="margin: 0 0 16px 0;">Auto-rellena el texto alternativo (ALT) para optimizar el posicionamiento en buscadores y el cumplimiento de accesibilidad, respetando siempre las imágenes que ya tengan un ALT asignado.</p>
-
-							<div class="wpat-field-group" style="margin-bottom: 14px;">
-								<label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-									<input type="checkbox" name="wpat_settings[image_optimizer_auto_alt]" value="1" <?php checked( ! isset( $settings['image_optimizer_auto_alt'] ) || '1' === $settings['image_optimizer_auto_alt'] ); ?>>
-									<span><strong>Generar automáticamente texto ALT al subir nuevas imágenes a la biblioteca</strong></span>
-								</label>
-							</div>
-
-							<div class="wpat-field-group" style="margin-bottom: 18px; max-width: 520px;">
-								<label for="wpat_image_optimizer_alt_source" style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px;">Origen del texto ALT automático:</label>
-								<select name="wpat_settings[image_optimizer_alt_source]" id="wpat_image_optimizer_alt_source" style="width: 100%;">
-									<option value="filename" <?php selected( isset( $settings['image_optimizer_alt_source'] ) ? $settings['image_optimizer_alt_source'] : 'filename', 'filename' ); ?>>Nombre del archivo limpio (Ej: 'zapatillas-running.jpg' → 'Zapatillas Running')</option>
-									<option value="post_title" <?php selected( isset( $settings['image_optimizer_alt_source'] ) ? $settings['image_optimizer_alt_source'] : '', 'post_title' ); ?>>Título de la entrada o producto contenedor (con fallback al nombre de archivo)</option>
-								</select>
-							</div>
-
-							<div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 10px;">
-								<h5 style="margin: 0 0 6px 0; font-size: 13px; font-weight: 600; color: #334155;">Reparador de Biblioteca Existente (Imágenes sin ALT)</h5>
-								<p class="description" style="margin: 0 0 14px 0;">Escanea toda tu biblioteca de medios en busca de imágenes con el atributo ALT vacío y las completa por lotes de forma segura.</p>
-
-								<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-									<button type="button" class="button" id="wpat_scan_empty_alt_btn">Escanear imágenes sin ALT</button>
-									<button type="button" class="button button-primary" id="wpat_start_bulk_alt_btn" style="display:none;">Reparador masivo</button>
-								</div>
-
-								<div id="wpat_alt_bulk_status" style="display:none; margin-top: 16px;">
-									<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
-										<div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1;">
-											<div id="wpat_alt_bulk_progress_fill" style="width: 0%; height: 100%; background: #2563eb; transition: width 0.3s ease;"></div>
-										</div>
-										<span id="wpat_alt_bulk_progress_percent" style="font-weight: 700; font-size: 14px; min-width: 40px; text-align: right; color: #1e293b;">0%</span>
-									</div>
-									<div style="margin-bottom: 12px; font-size: 13px; color: #475569;">
-										<span>Detectadas sin ALT: <strong id="wpat_alt_stat_pending" style="color: #1e293b;">0</strong></span> | 
-										<span>Reparadas: <strong id="wpat_alt_stat_processed" style="color: #16a34a;">0</strong></span>
-									</div>
-									<div id="wpat_alt_bulk_log" style="max-height: 140px; overflow-y: auto; background: #0f172a; color: #f8fafc; padding: 12px; font-family: monospace; font-size: 11px; border-radius: 6px; line-height: 1.5; border: 1px solid #1e293b;">
-										[Consola lista...]
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<hr style="border:none; border-top: 1px solid #e2e8f0; margin: 25px 0;" />
-
 						<!-- 2. Optimización Retroactiva Masiva -->
 						<div class="wpat-bulk-optimizer-section">
 							<h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px;">
@@ -10625,6 +10573,58 @@ class WPAT_Admin {
 								</div>
 								<div id="wpat_bulk_log" class="wpat-bulk-log-box" style="max-height: 140px; overflow-y: auto; background: #0f172a; color: #f8fafc; padding: 14px; font-family: monospace; font-size: 11px; border-radius: 6px; line-height: 1.5; border: 1px solid #1e293b;">
 									[Consola de estado lista...]
+								</div>
+							</div>
+						</div>
+
+						<hr style="border:none; border-top: 1px solid #e2e8f0; margin: 25px 0;" />
+
+						<!-- 3. Generador y Reparador de Textos ALT -->
+						<div class="wpat-alt-generator-section" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 0;">
+							<h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+								<span class="dashicons dashicons-text-page" style="color: #2563eb;"></span>
+								Generador y Reparador de Textos ALT (Accesibilidad y SEO)
+							</h4>
+							<p class="description" style="margin: 0 0 16px 0;">Auto-rellena el texto alternativo (ALT) para optimizar el posicionamiento en buscadores y el cumplimiento de accesibilidad, respetando siempre las imágenes que ya tengan un ALT asignado.</p>
+
+							<div class="wpat-field-group" style="margin-bottom: 14px;">
+								<label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+									<input type="checkbox" name="wpat_settings[image_optimizer_auto_alt]" value="1" <?php checked( ! isset( $settings['image_optimizer_auto_alt'] ) || '1' === $settings['image_optimizer_auto_alt'] ); ?>>
+									<span><strong>Generar automáticamente texto ALT al subir nuevas imágenes a la biblioteca</strong></span>
+								</label>
+							</div>
+
+							<div class="wpat-field-group" style="margin-bottom: 18px; max-width: 520px;">
+								<label for="wpat_image_optimizer_alt_source" style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px;">Origen del texto ALT automático:</label>
+								<select name="wpat_settings[image_optimizer_alt_source]" id="wpat_image_optimizer_alt_source" style="width: 100%;">
+									<option value="filename" <?php selected( isset( $settings['image_optimizer_alt_source'] ) ? $settings['image_optimizer_alt_source'] : 'filename', 'filename' ); ?>>Nombre del archivo limpio (Ej: 'zapatillas-running.jpg' → 'Zapatillas Running')</option>
+									<option value="post_title" <?php selected( isset( $settings['image_optimizer_alt_source'] ) ? $settings['image_optimizer_alt_source'] : '', 'post_title' ); ?>>Título de la entrada o producto contenedor (con fallback al nombre de archivo)</option>
+								</select>
+							</div>
+
+							<div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 10px;">
+								<h5 style="margin: 0 0 6px 0; font-size: 13px; font-weight: 600; color: #334155;">Reparador de Biblioteca Existente (Imágenes sin ALT)</h5>
+								<p class="description" style="margin: 0 0 14px 0;">Escanea toda tu biblioteca de medios en busca de imágenes con el atributo ALT vacío y las completa por lotes de forma segura.</p>
+
+								<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+									<button type="button" class="button" id="wpat_scan_empty_alt_btn">Escanear imágenes sin ALT</button>
+									<button type="button" class="button button-primary" id="wpat_start_bulk_alt_btn" style="display:none;">Reparador masivo</button>
+								</div>
+
+								<div id="wpat_alt_bulk_status" style="display:none; margin-top: 16px;">
+									<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+										<div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1;">
+											<div id="wpat_alt_bulk_progress_fill" style="width: 0%; height: 100%; background: #2563eb; transition: width 0.3s ease;"></div>
+										</div>
+										<span id="wpat_alt_bulk_progress_percent" style="font-weight: 700; font-size: 14px; min-width: 40px; text-align: right; color: #1e293b;">0%</span>
+									</div>
+									<div style="margin-bottom: 12px; font-size: 13px; color: #475569;">
+										<span>Detectadas sin ALT: <strong id="wpat_alt_stat_pending" style="color: #1e293b;">0</strong></span> | 
+										<span>Reparadas: <strong id="wpat_alt_stat_processed" style="color: #16a34a;">0</strong></span>
+									</div>
+									<div id="wpat_alt_bulk_log" style="max-height: 140px; overflow-y: auto; background: #0f172a; color: #f8fafc; padding: 12px; font-family: monospace; font-size: 11px; border-radius: 6px; line-height: 1.5; border: 1px solid #1e293b;">
+										[Consola lista...]
+									</div>
 								</div>
 							</div>
 						</div>
